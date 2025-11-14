@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenLife Wellness Center</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      scroll-behavior: smooth;
+      background-color: #f4f4f4;
+    }
+
+    nav {
+      background-color: #2e7d32;
+      color: white;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      padding: 15px 20px;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #a5d6a7;
+    }
+
+    .nav-links .login-btn, .nav-links .register-btn {
+      background-color: white;
+      color: #2e7d32;
+      padding: 8px 15px;
+      border-radius: 5px;
+    }
+
+    .nav-links .login-btn:hover, .nav-links .register-btn:hover {
+      background-color: #e8f5e9;
+      color: #1b5e20;
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .search-container input {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px 0 0 5px;
+      font-size: 1rem;
+    }
+
+    .search-container button {
+      padding: 8px 12px;
+      background-color: #1b5e20;
+      color: white;
+      border: none;
+      border-radius: 0 5px 5px 0;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .search-container button:hover {
+      background-color: #155e1a;
+    }
+
+    #search-results {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      display: none;
+    }
+
+    #search-results h3 {
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    #home {
+      background-image: url('img/h.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 120px 20px;
+      text-align: center;
+      margin-top: 70px;
+      color: white;
+      position: relative;
+    }
+
+    #home::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    #home > div {
+      position: relative;
+      z-index: 2;
+    }
+
+    #home h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    #home p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    #services {
+      padding: 60px 20px;
+      background-color: white;
+    }
+
+    #services h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: #1b5e20;
+      margin-bottom: 40px;
+    }
+
+    .services-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background-color: #e8f5e9;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: #616161;
+    }
+
+    #contact {
+      padding: 60px 20px;
+      background-color: white;
+      text-align: center;
+    }
+
+    #contact h2 {
+      font-size: 2rem;
+      color: #1b5e20;
+      margin-bottom: 20px;
+    }
+
+    #contact p {
+      font-size: 1.1rem;
+      color: #424242;
+      margin-bottom: 10px;
+    }
+
+    #contact form {
+      max-width: 600px;
+      margin: 20px auto;
+      background-color: #e8f5e9;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 1rem;
+      color: #424242;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #2e7d32;
+      outline: none;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+    }
+
+    #contact button {
+      width: 100%;
+      padding: 12px;
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    #contact button:hover {
+      background-color: #1b5e20;
+    }
+
+    footer {
+      background-color: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    footer p {
+      font-size: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .search-container {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .search-container input {
+        width: 70%;
+      }
+
+      #home h2 {
+        font-size: 2rem;
+      }
+
+      #home p {
+        font-size: 1rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #home {
+        padding: 80px 15px;
+      }
+
+      #services, #contact {
+        padding: 40px 15px;
+      }
+
+      #home h2 {
+        font-size: 1.8rem;
+      }
+
+      #contact form {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-logo">GreenLife Wellness Center</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="login.html" class="login-btn">Login</a>
+        <a href="register.html" class="register-btn">Register</a>
+        <div class="search-container">
+          <input type="text" id="search-query" placeholder="Search services...">
+          <button onclick="searchServices()">Search</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Results -->
+  <div id="search-results"></div>
+
+  <!-- Hero Section -->
+  <section id="home">
+    <div>
+      <h2>Welcome to GreenLife Wellness Center</h2>
+      <p>Discover holistic wellness through Ayurvedic therapy, yoga, nutrition consultation, and more in Colombo.</p>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Ayurvedic Therapy</h3>
+        <p>Experience traditional healing with personalized Ayurvedic treatments.</p>
+      </div>
+      <div class="service-card">
+        <h3>Yoga & Meditation</h3>
+        <p>Join our classes to enhance mindfulness and physical well-being.</p>
+      </div>
+      <div class="service-card">
+        <h3>Nutrition Consultation</h3>
+        <p>Get tailored diet plans to support your health goals.</p>
+      </div>
+      <div class="service-card">
+        <h3>Physiotherapy</h3>
+        <p>Recover and strengthen with expert physiotherapy sessions.</p>
+      </div>
+      <div class="service-card">
+        <h3>Massage Therapy</h3>
+        <p>Relax and rejuvenate with our therapeutic massage services.</p>
+      </div>
+      <div class="service-card">
+        <h3>Wellness Programs</h3>
+        <p>Join our holistic programs for a balanced lifestyle.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Reach out to us for inquiries or to learn more about our services.</p>
+    <p>Address: 123 Wellness Road, Colombo, Sri Lanka</p>
+    <p>Phone: +94 11 234 5678</p>
+    <p>Email: info@greenlifewellness.lk</p>
+    <form id="contact-form" action="contact.php" method="POST">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+      </div>
+      <button type="submit">Submit Inquiry</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 GreenLife Wellness Center. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const contactForm = document.getElementById('contact-form');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formData = new FormData(contactForm);
+        fetch('contact.php', {
+          method: 'POST',
+          body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+          alert(data.message);
+          if (data.status === 'success') {
+            contactForm.reset();
+          }
+        })
+        .catch(error => {
+          alert('An error occurred: ' + error.message);
+        });
+      });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = document.querySelector(anchor.getAttribute('href'));
+          target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    });
+
+    function searchServices() {
+      const query = document.getElementById('search-query').value;
+      const resultsDiv = document.getElementById('search-results');
+
+      if (query.trim() === '') {
+        resultsDiv.style.display = 'none';
+        return;
+      }
+
+      fetch(`search.php?query=${encodeURIComponent(query)}`)
+        .then(response => response.json())
+        .then(data => {
+          resultsDiv.innerHTML = '';
+          if (data.status === 'success' && data.results.length > 0) {
+            data.results.forEach(result => {
+              const resultItem = document.createElement('div');
+              resultItem.innerHTML = `<h3>${result.name}</h3><p>${result.description}</p>`;
+              resultsDiv.appendChild(resultItem);
+            });
+            resultsDiv.style.display = 'block';
+          } else {
+            resultsDiv.innerHTML = '<p>No results found.</p>';
+            resultsDiv.style.display = 'block';
+          }
+        })
+        .catch(error => {
+          resultsDiv.innerHTML = '<p>Error fetching results.</p>';
+          resultsDiv.style.display = 'block';
+        });
+    }
+  </script>
+</body>
+</html>
